@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Investment Strategy Assessment (ISA) | Jantz Wealth Advisors</title>
-<meta name="description" content="A 12-question assessment that matches you to one of the four Global Core portfolios based on your time horizon, capacity for risk, and comfort with risk.">
+<meta name="description" content="A 12-question assessment that matches you to one of the four Global Core Select portfolios based on your time horizon, capacity for risk, and comfort with risk.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -90,17 +90,20 @@
   .stat .n{font-family:var(--serif);font-size:30px;line-height:1.15;color:var(--ink);margin-top:2px}
   .stat .n.neg{color:var(--red)}
   .stat .lab{color:var(--ink);font-size:10px}
-  .stat p{font-size:12.5px;line-height:1.4;margin-top:3px;color:var(--ink)}
+  .stat p{font-size:12.5px;line-height:1.4;margin-top:3px;color:var(--ink);text-wrap:balance}
   .own{margin-top:30px}
   .own h3,.sub3{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--blue)}
   .abar{display:flex;height:26px;margin-top:12px}
   .abar div{display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;color:#fff}
   table.hold{width:100%;border-collapse:collapse;margin-top:6px}
-  table.hold td{padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink);vertical-align:middle}
+  table.hold td{padding:9px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink);vertical-align:middle}
   table.hold .sw{width:24px}.sw i{display:inline-block;width:11px;height:11px;border:1px solid var(--ink)}
   table.hold .tk{width:62px;font-weight:700}
   table.hold .nm span{color:var(--slate);font-size:13.5px;margin-left:8px}
-  table.hold .wt{text-align:right;font-family:var(--serif);font-size:20px;width:70px}
+  table.hold .wt{text-align:right;font-family:var(--serif);font-size:18px;width:70px}
+  table.hold tr.grp td{padding:16px 0 8px;border-bottom:1px solid var(--ink);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+  table.hold tr.grp .wt{font-family:var(--sans);font-size:13px;letter-spacing:0}
+  .ownnote{font-size:14.5px;color:var(--ink);margin-top:6px}
   .perfnote{font-size:12px;line-height:1.5;margin-top:12px}
   .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:30px;padding-top:26px;border-top:1px solid var(--rule)}
   .rfine{font-size:13px;margin-top:18px}
@@ -170,7 +173,7 @@
   .pf > div.match .tag{display:block}
   .pf .lab{color:var(--blue);font-size:10px}
   .pf h3{font-family:var(--serif);font-weight:500;font-size:24px;color:var(--ink);margin-top:4px}
-  .pf p{font-size:14px;line-height:1.5;margin-top:8px;flex:1}
+  .pf p{font-size:14px;line-height:1.5;margin-top:8px;flex:1;text-wrap:balance}
   .mix{display:flex;height:8px;margin-top:14px}
   .mix i{display:block;height:100%}
   .pf ul{list-style:none;margin-top:10px;font-size:13px;color:var(--ink)}
@@ -256,7 +259,7 @@
     <div class="wrap">
       <div class="mono" aria-hidden="true">ISA</div>
       <h1>Investment Strategy Assessment</h1>
-      <p class="lead">Twelve questions about your timeline, your finances and how you handle market swings. Your answers match you to one of the four <span style="white-space:nowrap">Global Core portfolios.</span></p>
+      <p class="lead">Twelve questions about your timeline, your finances and how you handle market swings. Your answers match you to one of the four <span style="white-space:nowrap">Global Core Select portfolios.</span></p>
       <div class="hstats">
         <div><div class="n">12</div><div class="lab">Questions</div></div>
         <div><div class="n">3 min</div><div class="lab">Approximate time</div></div>
@@ -320,6 +323,7 @@
 
         <div class="own">
           <h3>What you would own</h3>
+          <p class="ownnote" id="rOwnNote"></p>
           <div class="abar" id="rBar"></div>
           <table class="hold" id="rHold"></table>
         </div>
@@ -404,8 +408,8 @@
   <!-- ============ THE FOUR PORTFOLIOS ============ -->
   <section class="blk" id="portfolios">
     <div class="wrap">
-      <h2>The four Global Core portfolios</h2>
-      <p class="intro">Every portfolio is built from the same six low-cost funds. What changes from one to the next is the weighting.</p>
+      <h2>The four Global Core Select portfolios</h2>
+      <p class="intro" style="text-wrap:pretty">Every portfolio is built from low-cost funds that cover U.S. stocks, international stocks, U.S. Treasuries and gold. What changes from one to the next is the weighting.</p>
       <div class="pf" id="pfGrid"></div>
     </div>
   </section>
@@ -507,50 +511,58 @@
   ];
 
   // ───────────────────────────────────────────────────────────────
-  // PORTFOLIOS — mirror the Global Core overviews
+  // PORTFOLIOS — mirror the Global Core Select overviews (as of PERF_AS_OF).
+  // alloc is grouped by sleeve, in the same order as the overview's holdings table.
   // grossRet = hypothetical annualized return before fees, Jan 2012 through PERF_AS_OF.
-  // vol = historical annual volatility. Both feed the growth calculator on the result
-  // and must match the Global Core page.
+  // vol = standard deviation of the 2012 to 2025 calendar-year returns before fees.
+  // grossRet and vol feed the growth calculator on the result.
   // ───────────────────────────────────────────────────────────────
   var FUNDS = {
-    SGOV: ['Short-term U.S. Treasuries', 'Stability and cash for rebalancing'],
-    VGIT: ['Intermediate-term U.S. Treasuries', 'Steadies the portfolio in recessions'],
-    SCHD: ['U.S. dividend stocks', 'Income and growth from established companies'],
-    SCHB: ['U.S. total stock market', 'Broad long-term growth'],
-    VXUS: ['International stocks', 'Growth beyond the U.S.'],
-    IAUM: ['Gold', 'A cushion when inflation rises']
+    VOO:  ['S&P 500', 'About 500 of the largest U.S. companies'],
+    SCHD: ['U.S. dividend stocks', 'Income and growth from about 100 established companies'],
+    QQQM: ['Nasdaq-100 stocks', 'Growth from about 100 large Nasdaq-listed companies'],
+    IVOO: ['S&P MidCap 400', 'About 400 mid-size U.S. companies'],
+    VIOO: ['S&P SmallCap 600', 'About 600 smaller U.S. companies'],
+    VEA:  ['Developed international stocks', 'About 3,900 companies outside the U.S.'],
+    VWO:  ['Emerging market stocks', 'About 6,000 companies in developing economies'],
+    SGOV: ['Short-term U.S. Treasuries', 'Stability, and cash on hand for rebalancing'],
+    STIP: ['Inflation-protected Treasuries', 'Short-term Treasuries tied to inflation'],
+    VGIT: ['Intermediate-term U.S. Treasuries', 'Has tended to add stability in recessions'],
+    IAUM: ['Gold', 'Has tended to move differently from stocks and bonds']
   };
   var RAMP = ['#232E3D', '#4A4F55', '#7D8187', '#A0A3A7', '#BDBDBA', '#D9D3C8'];
+  var SLEEVES = [['U.S. stocks', RAMP[0], '#fff'], ['International stocks', RAMP[2], '#fff'], ['U.S. Treasuries', RAMP[4], '#232E3D'], ['Gold', RAMP[5], '#232E3D']];
   var PORTFOLIOS = [
     { key: 'conservative', name: 'Conservative', tier: 'Tier 1',
       tag: 'Built for you if protecting what you have saved comes first, and you still want steady growth and income working in the background.',
       blurb: 'More than half in U.S. Treasuries, with dividend stocks as the largest stock holding.',
-      mix: [40, 55, 5], exp: '0.06%',
-      alloc: [['SGOV', 35], ['SCHD', 20], ['VGIT', 20], ['SCHB', 10], ['VXUS', 10], ['IAUM', 5]],
-      grossRet: 6.31, vol: 5.62,
-      perf: { ann: '4.99%', worst: '-6.95%', yld: '3.09%' } },
+      mix: [40, 55, 5], exp: '0.05%',
+      alloc: [[['SCHD', 17.5], ['VOO', 12.5]], [['VEA', 7.5], ['VWO', 2.5]], [['SGOV', 25], ['STIP', 10], ['VGIT', 20]], [['IAUM', 5]]],
+      grossRet: 6.45, vol: 5.89,
+      perf: { ann: '5.12%', worst: '-7.64%', yld: '3.16%' } },
     { key: 'balanced', name: 'Balanced', tier: 'Tier 2',
       tag: 'Built for you if you want steady growth and income, with a large stability sleeve to soften the rough years.',
-      blurb: 'A little over half in stocks, with 40% in U.S. Treasuries to steady the ride.',
-      mix: [55, 40, 5], exp: '0.06%',
-      alloc: [['SCHD', 25], ['SGOV', 25], ['SCHB', 20], ['VGIT', 15], ['VXUS', 10], ['IAUM', 5]],
-      grossRet: 8.21, vol: 7.30,
-      perf: { ann: '6.86%', worst: '-8.67%', yld: '2.78%' } },
-    { key: 'moderate-growth', name: 'Moderate Growth', tier: 'Tier 3',
+      blurb: 'About 60% in stocks, with more than a third in U.S. Treasuries to steady the ride.',
+      mix: [60, 35, 5], exp: '0.06%',
+      alloc: [[['VOO', 17.5], ['SCHD', 17.5], ['QQQM', 5], ['IVOO', 2.5], ['VIOO', 2.5]], [['VEA', 10], ['VWO', 5]], [['SGOV', 15], ['STIP', 7.5], ['VGIT', 12.5]], [['IAUM', 5]]],
+      grossRet: 8.92, vol: 8.43,
+      perf: { ann: '7.57%', worst: '-11.00%', yld: '2.61%' } },
+    { key: 'growth', name: 'Growth', tier: 'Tier 3',
       tag: 'Built for you if you want your savings to keep growing, with enough stability on hand to stay the course when markets get rough.',
-      blurb: 'About 70% in stocks, led by the broad U.S. market, with a quarter in U.S. Treasuries.',
-      mix: [70, 25, 5], exp: '0.05%',
-      alloc: [['SCHB', 35], ['SCHD', 20], ['VXUS', 15], ['SGOV', 15], ['VGIT', 10], ['IAUM', 5]],
-      grossRet: 9.93, vol: 9.43,
-      perf: { ann: '8.56%', worst: '-11.82%', yld: '2.32%' } },
-    { key: 'aggressive-growth', name: 'Aggressive Growth', tier: 'Tier 4',
+      blurb: 'About 70% in stocks across large, mid-size and small companies, with a quarter in U.S. Treasuries.',
+      mix: [70, 25, 5], exp: '0.06%',
+      alloc: [[['VOO', 20], ['SCHD', 15], ['QQQM', 7.5], ['IVOO', 5], ['VIOO', 5]], [['VEA', 12.5], ['VWO', 5]], [['SGOV', 10], ['STIP', 5], ['VGIT', 10]], [['IAUM', 5]]],
+      grossRet: 10.13, vol: 9.82,
+      perf: { ann: '8.76%', worst: '-13.02%', yld: '2.28%' } },
+    { key: 'aggressive', name: 'Aggressive', tier: 'Tier 4',
       tag: 'Built for you if you have ten or more years before you need this money, and you can sit through market drops along the way.',
       blurb: 'About 85% in stocks. Rises and falls with the market, for money you will not need for ten years or more.',
-      mix: [85, 10, 5], exp: '0.04%',
-      alloc: [['SCHB', 55], ['SCHD', 15], ['VXUS', 15], ['SGOV', 5], ['VGIT', 5], ['IAUM', 5]],
-      grossRet: 11.92, vol: 11.66,
-      perf: { ann: '10.53%', worst: '-15.14%', yld: '1.80%' } }
+      mix: [85, 10, 5], exp: '0.06%',
+      alloc: [[['VOO', 30], ['SCHD', 15], ['QQQM', 10], ['IVOO', 5], ['VIOO', 5]], [['VEA', 15], ['VWO', 5]], [['SGOV', 5], ['VGIT', 5]], [['IAUM', 5]]],
+      grossRet: 12.09, vol: 11.79,
+      perf: { ann: '10.69%', worst: '-15.40%', yld: '1.82%' } }
   ];
+
 
   // Each side scores 6 to 24. Brackets: 6-10, 11-15, 16-20, 21-24.
   function tierFor(score) { return score <= 10 ? 0 : score <= 15 ? 1 : score <= 20 ? 2 : 3; }
@@ -663,9 +675,12 @@
     el.setAttribute('aria-label', PORTFOLIOS[on].name);
   }
 
+  function hasFund(p, t) { return p.alloc.some(function (g) { return g.some(function (a) { return a[0] === t; }); }); }
+  function pc(n) { return (Math.round(n * 10) / 10) + '%'; }
+
   function finish() {
     var s = score(), p = PORTFOLIOS[s.match];
-    $('rName').textContent = 'Global Core ' + p.name;
+    $('rName').textContent = 'Global Core Select: ' + p.name;
     $('rTag').textContent = p.tag;
     steps($('mCap'), s.capTier); steps($('mCom'), s.comTier);
 
@@ -690,7 +705,7 @@
             ['Fund expenses', p.exp, 'Weighted average, per year', '']];
     } else {
       st = [['Stocks', p.mix[0] + '%', 'U.S. and international', ''],
-            ['Treasuries', p.mix[1] + '%', 'Short and intermediate term', ''],
+            ['Treasuries', p.mix[1] + '%', hasFund(p, 'STIP') ? 'Including inflation-protected' : 'Short and intermediate term', ''],
             ['Gold', p.mix[2] + '%', 'Held as a diversifier', ''],
             ['Fund expenses', p.exp, 'Weighted average, per year', '']];
     }
@@ -706,14 +721,19 @@
         'Past performance does not guarantee future results.';
     }
 
-    $('rBar').innerHTML = p.alloc.map(function (a, i) {
-      return '<div style="width:' + a[1] + '%;background:' + RAMP[i] + (i >= 3 ? ';color:#232E3D' : '') + '">' + a[1] + '%</div>';
+    var totals = p.alloc.map(function (g) { return g.reduce(function (t, x) { return t + x[1]; }, 0); });
+    $('rBar').innerHTML = p.alloc.map(function (g, i) {
+      return '<div style="width:' + totals[i] + '%;background:' + SLEEVES[i][1] + ';color:' + SLEEVES[i][2] + '">' + pc(totals[i]) + '</div>';
     }).join('');
-    $('rHold').innerHTML = p.alloc.map(function (a, i) {
-      var f = FUNDS[a[0]];
-      return '<tr><td class="sw"><i style="background:' + RAMP[i] + '"></i></td><td class="tk">' + a[0] + '</td>' +
-             '<td class="nm">' + f[0] + '<span>' + f[1] + '</span></td><td class="wt">' + a[1] + '%</td></tr>';
+    $('rHold').innerHTML = p.alloc.map(function (g, i) {
+      return '<tr class="grp"><td class="sw"><i style="background:' + SLEEVES[i][1] + '"></i></td><td colspan="2">' + SLEEVES[i][0] + '</td><td class="wt">' + pc(totals[i]) + '</td></tr>' +
+        g.map(function (a) {
+          var f = FUNDS[a[0]];
+          return '<tr><td class="sw"></td><td class="tk">' + a[0] + '</td><td class="nm">' + f[0] + '<span>' + f[1] + '</span></td><td class="wt">' + pc(a[1]) + '</td></tr>';
+        }).join('');
     }).join('');
+    var nFunds = p.alloc.reduce(function (t, g) { return t + g.length; }, 0);
+    $('rOwnNote').textContent = (nFunds === 8 || nFunds === 11 ? 'An ' : 'A ') + nFunds + '-fund portfolio of stocks from around the world, plus U.S. Treasuries and gold.';
 
     markMatch(p.key);
     $('barPos').textContent = 'Your result';
@@ -766,7 +786,7 @@
   function growSetup(p) {
     G.p = p; G.userRate = false;
     $('gRate').value = p.grossRet.toFixed(2);
-    $('gLede').textContent = 'Your match, Global Core ' + p.name + ', is already filled in. Enter what you are starting with and what you plan to add to see a range of outcomes.';
+    $('gLede').textContent = 'Your match, Global Core Select: ' + p.name + ', is already filled in. Enter what you are starting with and what you plan to add to see a range of outcomes.';
     growRender();
   }
   function growRender() {
@@ -778,9 +798,9 @@
     var s = project(start, contrib, years, rate, p.vol, net, infl), end = s[s.length - 1];
     $('gOut').classList.toggle('gempty', empty);
     $('gYearsOut').textContent = '· ' + years + (years > 1 ? ' years' : ' year');
-    $('gTitle').innerHTML = 'Global Core ' + esc(p.name) + ', <em>' + years + (years > 1 ? ' years' : ' year') + ' out.</em>';
+    $('gTitle').innerHTML = 'Global Core Select: ' + esc(p.name) + ', <em>' + years + (years > 1 ? ' years' : ' year') + ' out.</em>';
     $('gBasis').textContent = (net ? 'Net of the fee schedule' : 'Before advisory fees') + (infl ? " · today's dollars" : '');
-    $('gMsg').textContent = empty ? 'Enter a starting balance or a monthly contribution to see a projection for Global Core ' + p.name + '.' : '';
+    $('gMsg').textContent = empty ? 'Enter a starting balance or a monthly contribution to see a projection for Global Core Select: ' + p.name + '.' : '';
     $('gEnd').textContent = usd(end.mid);
     $('gEndSub').textContent = empty ? 'Enter an amount to begin' : '9 in 10 runs landed between ' + usd(end.lo) + ' and ' + usd(end.hi);
     $('gPut').textContent = usd(end.c);
@@ -791,11 +811,11 @@
       : ((1 - end.mid / end.c) * 100).toFixed(0) + '% less than you put in, middle outcome') : '';
     var eff = start > 0 ? annualFee(start) / start * 100 : 1.25;
     $('gHint').textContent = (G.userRate
-        ? 'Using your expected return of ' + rate.toFixed(2) + '% a year before fees. Global Core ' + p.name + "'s hypothetical annualized return since 2012 is " + p.grossRet.toFixed(2) + '%.'
-        : 'Expected return is prefilled with Global Core ' + p.name + "'s hypothetical annualized return since 2012 (" + p.grossRet.toFixed(2) + '% before fees). Change it to test other assumptions.') +
+        ? 'Using your expected return of ' + rate.toFixed(2) + '% a year before fees. Global Core Select: ' + p.name + "'s hypothetical annualized return since 2012 is " + p.grossRet.toFixed(2) + '%.'
+        : 'Expected return is prefilled with Global Core Select: ' + p.name + "'s hypothetical annualized return since 2012 (" + p.grossRet.toFixed(2) + '% before fees). Change it to test other assumptions.') +
       (net ? ' Advisory fee: 1.25% on the first $1M, 0.75% from $1M to $2M, nothing above, capped at $20,000 a year' + (start > 0 ? ' (' + eff.toFixed(2) + '% on ' + usd(start) + ' today).' : '.')
            : ' No advisory fee is deducted. These are not the results a client would receive.');
-    $('gNote').textContent = 'This is a projection, not a prediction. The range comes from 1,000 simulated paths that vary month to month around the expected return you enter, using Global Core ' + p.name +
+    $('gNote').textContent = 'This is a projection, not a prediction. The range comes from 1,000 simulated paths that vary month to month around the expected return you enter, using Global Core Select: ' + p.name +
       "'s historical volatility of about " + p.vol.toFixed(0) + '% a year. The middle outcome is the 50th percentile; half of the simulated paths finished above it and half below. The low and high outcomes are the 5th and 95th percentiles. ' +
       'The default expected return is hypothetical. It was calculated by applying the current target weights to the historical returns of the funds from January 2012 through ' + CONFIG.PERF_AS_OF.replace(/ \d+,/, '') +
       ', a period that included strong U.S. stock markets, and does not represent any actual account. Your results will be different and may be lower. ' +
@@ -840,7 +860,7 @@
   function renderCards() {
     $('pfGrid').innerHTML = PORTFOLIOS.map(function (p) {
       return '<div data-key="' + p.key + '"><span class="tag">Your match</span><div class="lab">' + p.tier + '</div><h3>' + p.name + '</h3><p>' + p.blurb + '</p>' +
-        '<div class="mix" aria-hidden="true"><i style="width:' + p.mix[0] + '%;background:' + RAMP[0] + '"></i><i style="width:' + p.mix[1] + '%;background:' + RAMP[3] + '"></i><i style="width:' + p.mix[2] + '%;background:' + RAMP[5] + '"></i></div>' +
+        '<div class="mix" aria-hidden="true"><i style="width:' + p.mix[0] + '%;background:' + RAMP[0] + '"></i><i style="width:' + p.mix[1] + '%;background:' + RAMP[4] + '"></i><i style="width:' + p.mix[2] + '%;background:' + RAMP[5] + '"></i></div>' +
         '<ul><li><span>Stocks</span><b>' + p.mix[0] + '%</b></li><li><span>Treasuries</span><b>' + p.mix[1] + '%</b></li><li><span>Gold</span><b>' + p.mix[2] + '%</b></li></ul></div>';
     }).join('');
   }
