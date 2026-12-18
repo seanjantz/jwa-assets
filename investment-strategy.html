@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Investment Strategy Assessment (ISA) | Jantz Wealth Advisors</title>
-<meta name="description" content="A 12-question assessment that matches you to one of the four Global Core Select portfolios based on your time horizon, capacity for risk, and comfort with risk.">
+<meta name="description" content="A 12-question assessment that matches you to one of the four Global Core Select portfolios based on your comfort with risk and how you handle market swings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -156,10 +156,11 @@
   section.blk{padding:56px 0 0}
   section.blk > .wrap > p.intro{font-size:17px;color:var(--ink);max-width:680px;margin-top:10px}
   .four{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+  .four.three{grid-template-columns:repeat(3,1fr)}
   .four > div{background:#fff;border:1px solid var(--rule);padding:22px 20px 20px}
   .four .num{font-family:var(--serif);font-size:20px;color:var(--blue)}
   .four h3{font-size:16px;font-weight:600;color:var(--ink);margin:4px 0 8px}
-  .four p{font-size:14px;line-height:1.5}
+  .four p{font-size:14px;line-height:1.5;text-wrap:balance}
   .how{background:var(--stone);margin-top:56px;padding:52px 0}
   .how .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:22px}
   .how h3{font-size:16px;font-weight:600;color:var(--ink)}
@@ -195,6 +196,7 @@
 
   @media (max-width:820px){
     .four,.pf{grid-template-columns:1fr 1fr}
+    .four.three{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
     .gin{grid-template-columns:1fr 1fr}
     .how .cols{grid-template-columns:1fr;gap:22px}
@@ -259,7 +261,7 @@
     <div class="wrap">
       <div class="mono" aria-hidden="true">ISA</div>
       <h1>Investment Strategy Assessment</h1>
-      <p class="lead">Twelve questions about your timeline, your finances and how you handle market swings. Your answers match you to one of the four <span style="white-space:nowrap">Global Core Select portfolios.</span></p>
+      <p class="lead">Twelve questions about how you feel about risk and how you handle market swings. Your answers match you to one of the four <span style="white-space:nowrap">Global Core Select portfolios.</span></p>
       <div class="hstats">
         <div><div class="n">12</div><div class="lab">Questions</div></div>
         <div><div class="n">3 min</div><div class="lab">Approximate time</div></div>
@@ -293,7 +295,7 @@
           <button class="link" id="backBtn" type="button">&larr; Back</button>
           <button class="btn" id="nextBtn" type="button" disabled>Next <span aria-hidden="true">&rarr;</span></button>
         </div>
-        <p class="keys">Keyboard: 1 to 4 to choose, Enter for next.</p>
+        <p class="keys" id="keysHint">Keyboard: 1 to 4 to choose, Enter for next.</p>
       </div>
     </div>
   </main>
@@ -309,13 +311,11 @@
         <div class="why">
           <div class="lab" style="color:var(--ink)">How your answers scored</div>
           <div class="meter">
-            <div class="name">Capacity for risk<small>Time horizon and finances</small></div>
-            <div class="steps" id="mCap"></div>
             <div class="name">Comfort with risk<small>Tolerance and emotions</small></div>
             <div class="steps" id="mCom"></div>
           </div>
           <p id="rWhy"></p>
-          <p class="flag" id="rFlag" hidden></p>
+          <p class="flag">This reflects how you feel about risk. Your advisor weighs it against your timeline, your income needs and your full financial picture before recommending a portfolio.</p>
         </div>
 
         <div class="stats" id="rStats"></div>
@@ -383,12 +383,11 @@
   <section class="blk">
     <div class="wrap">
       <h2>What the assessment looks at</h2>
-      <p class="intro">Three questions in each of four areas. Together they show how much risk you can afford to take and how much you are comfortable taking.</p>
-      <div class="four">
-        <div><div class="num">01</div><h3>Time horizon</h3><p>When you will start using this money, and how long it needs to last once you do.</p></div>
-        <div><div class="num">02</div><h3>Risk capacity</h3><p>How well your finances could absorb a bad year without changing your plans.</p></div>
-        <div><div class="num">03</div><h3>Risk tolerance</h3><p>The trade-off you would choose between growth and the size of the swings.</p></div>
-        <div><div class="num">04</div><h3>Emotions</h3><p>How you are likely to feel, and what you are likely to do, when markets fall.</p></div>
+      <p class="intro" style="text-wrap:pretty">Six questions in each of two areas, after one opening question about where you are. Together they show how much market risk you are comfortable living with.</p>
+      <div class="four three">
+        <div><div class="num">01</div><h3>Where you are</h3><p>Still building, getting close to retirement, or retired. This is not scored. It tailors a few questions to your situation.</p></div>
+        <div><div class="num">02</div><h3>Risk tolerance</h3><p>The trade-off you would choose between growth and the size of the swings, in percentages and in dollars.</p></div>
+        <div><div class="num">03</div><h3>Emotions</h3><p>How you are likely to feel, and what you are likely to do, when markets fall.</p></div>
       </div>
     </div>
   </section>
@@ -398,10 +397,10 @@
     <div class="wrap">
       <h2>How your match is made</h2>
       <div class="cols">
-        <div><h3>Your capacity for risk</h3><p>Time horizon and risk capacity are about your situation. Someone who needs the money in three years cannot afford the same swings as someone who will not touch it for twenty, no matter how calm they feel.</p></div>
-        <div><h3>Your comfort with risk</h3><p>Risk tolerance and emotions are about you. A portfolio that looks right on paper does not help if a rough year leads you to sell at the bottom.</p></div>
+        <div><h3>Your comfort with risk</h3><p>Your twelve answers add up to one score, and that score points to one of the four portfolios. A portfolio that looks right on paper does not help if a rough year leads you to sell at the bottom.</p></div>
+        <div><h3>Your advisor's part</h3><p>The assessment does not ask about your timeline, your income needs or your other accounts. Your advisor goes through those with you and weighs them against your result before recommending a portfolio.</p></div>
       </div>
-      <p class="rulebox">Each side points to one of the four portfolios. When they disagree, your match is <em>the more conservative of the two.</em></p>
+      <p class="rulebox">If you are within ten years of retirement or already retired, your match goes <em style="white-space:nowrap">no higher than Growth.</em></p>
     </div>
   </section>
 
@@ -420,8 +419,8 @@
       <h2>Common questions</h2>
       <div class="faq">
         <details><summary>Is my result investment advice?</summary><p>No. It is an educational starting point based on twelve answers. A recommendation takes a conversation about your goals, taxes, other accounts and income needs.</p></details>
-        <details><summary>What if my capacity and my comfort point to different portfolios?</summary><p>That is common. The assessment matches you to the more conservative of the two and shows you both, so you can see where the gap is. A wide gap is worth talking through before you invest.</p></details>
-        <details><summary>Will my result change over time?</summary><p>It can. Your time horizon shortens as you get closer to using the money, and your finances and outlook change. It is worth retaking the assessment every couple of years or after a major life event.</p></details>
+        <details><summary>Why does it not ask about my age, income or savings?</summary><p>Those matter, and your advisor will go through them with you. This assessment measures the part that is harder to see in the numbers: how you feel about risk, and how you are likely to act when markets fall.</p></details>
+        <details><summary>Will my result change over time?</summary><p>It can. How you feel about risk shifts with experience, with major life events and as you get closer to using the money. It is worth retaking the assessment every couple of years or after a big change.</p></details>
         <details><summary>Do you keep my answers?</summary><p>No. The assessment runs entirely in your browser. Nothing is stored or sent unless you choose to share your result with us.</p></details>
       </div>
     </div>
@@ -462,53 +461,67 @@
   };
 
   // ───────────────────────────────────────────────────────────────
-  // QUESTIONS — 12 questions, 3 in each of 4 areas. Each answer scores 1 to 4.
-  // side 'cap' = capacity for risk (time horizon + risk capacity)
-  // side 'com' = comfort with risk (risk tolerance + emotions)
+  // QUESTIONS
+  // OPENER is not scored. It sets the track ('build', 'close' or 'retired'),
+  // which tailors a few questions and caps the match (see MAX_TIER).
+  // Each of the 12 questions scores 1 to 4, lowest to highest comfort with risk.
+  // text or opts can be an object keyed by track when the wording differs.
   // ───────────────────────────────────────────────────────────────
+  var TRACKS = ['build', 'close', 'retired'];
+  var OPENER = { sec: 'Before you begin', opener: true,
+    text: 'Which best describes you?',
+    hint: 'This is not scored. It tailors a few of the questions to your situation.',
+    opts: ['Still building. Retirement is more than 10 years away.',
+           'Getting close. I plan to retire within the next 10 years.',
+           'Retired, or already drawing income from my savings.'] };
   var QUESTIONS = [
-    { sec: 'Time horizon', side: 'cap',
-      text: 'When do you expect to start taking money out of this portfolio?',
-      opts: ['Within the next 3 years', 'In 3 to 7 years', 'In 8 to 15 years', 'In more than 15 years'] },
-    { sec: 'Time horizon', side: 'cap',
-      text: 'Once you start taking money out, how long does it need to last?',
-      opts: ['I will use most of it within 5 years', '5 to 10 years', '10 to 20 years', 'More than 20 years, or I may never need it'] },
-    { sec: 'Time horizon', side: 'cap',
-      text: 'How likely is it that you will need a large, unplanned withdrawal in the next two years?',
-      opts: ['Very likely', 'Possible', 'Unlikely', 'Very unlikely'] },
-
-    { sec: 'Risk capacity', side: 'cap',
-      text: 'Outside of this portfolio, how many months of living expenses do you have set aside in cash?',
-      opts: ['Less than 1 month', '1 to 3 months', '3 to 6 months', 'More than 6 months'] },
-    { sec: 'Risk capacity', side: 'cap',
-      text: 'How much of your total savings and investments would this portfolio represent?',
-      opts: ['Nearly all of it (more than 75%)', 'Most of it (50% to 75%)', 'Some of it (25% to 50%)', 'A small part (less than 25%)'] },
-    { sec: 'Risk capacity', side: 'cap',
-      text: 'If this portfolio fell 20% in one year, what would it mean for your plans?',
-      opts: ['I would have to change my plans in a major way', 'I would have to cut back or delay something important', 'It would be uncomfortable, but my plans would hold', 'Very little. I have other income or assets to lean on'] },
-
-    { sec: 'Risk tolerance', side: 'com',
+    { sec: 'Risk tolerance',
       text: 'You invest $100,000. One year later, which range would you choose for where it stands?',
       hint: 'These are illustrations, not projections for any portfolio.',
       opts: ['It could be up $7,000 or down $4,000', 'It could be up $12,000 or down $8,000', 'It could be up $18,000 or down $13,000', 'It could be up $25,000 or down $20,000'] },
-    { sec: 'Risk tolerance', side: 'com',
+    { sec: 'Risk tolerance',
       text: 'What is the largest one-year drop you could accept in exchange for higher long-term growth?',
       opts: ['Less than 5%', '5% to 10%', '10% to 20%', 'More than 20%'] },
-    { sec: 'Risk tolerance', side: 'com',
+    { sec: 'Risk tolerance',
       text: 'Which matters more to you?',
       opts: ['Limiting declines, even if growth is modest', 'Mostly limiting declines, with some growth', 'Mostly growth, with some cushion in bad years', 'Growth, even with large swings along the way'] },
+    { sec: 'Risk tolerance',
+      text: { build:   'Your $100,000 account is down $20,000 from its high. How does that sit with you?',
+              close:   'Your $500,000 account is down $75,000 from its high, a few years before you plan to retire. How does that sit with you?',
+              retired: 'You are drawing income from a $500,000 account, and it is down $75,000 from its high. How does that sit with you?' },
+      hint: 'This is an illustration, not a projection for any portfolio.',
+      opts: ['That is more than I could accept', 'I would be very uncomfortable and want to make a change', 'Uncomfortable, but I know it comes with investing', 'It would not change how I feel about my plan'] },
+    { sec: 'Risk tolerance',
+      text: 'After a decline, how long could you wait for your account to recover before wanting to change course?',
+      opts: ['A few months', 'Up to a year', 'Two to three years', 'As long as it takes'] },
+    { sec: 'Risk tolerance',
+      text: 'Stocks rise 20% in a year. Your portfolio rises 8% because it was built to be steadier. How do you feel?',
+      opts: ['Relieved. Steady is what I want', 'Fine. That is the trade I chose', 'A little frustrated that I missed some of it', 'Frustrated. I want to take part in the market\'s growth'] },
 
-    { sec: 'Emotions', side: 'com',
+    { sec: 'Emotions',
       text: 'Markets drop sharply. A few months after investing $100,000, your account shows $85,000. What do you most likely do?',
-      opts: ['Sell and move to cash', 'Sell some to reduce my risk', 'Hold and wait', 'Invest more while prices are lower'] },
-    { sec: 'Emotions', side: 'com',
+      opts: { build:   ['Sell and move to cash', 'Sell some to reduce my risk', 'Hold and wait', 'Invest more while prices are lower'],
+              close:   ['Sell and move to cash', 'Sell some to reduce my risk', 'Hold and wait', 'Hold, and rebalance into stocks'],
+              retired: ['Sell and move to cash', 'Sell some to reduce my risk', 'Hold and wait', 'Hold, and rebalance into stocks'] } },
+    { sec: 'Emotions',
       text: 'During a rough stretch in the market, how closely would you watch your account?',
       opts: ['Every day, and it would weigh on me', 'Every week, with some worry', 'Now and then, without much worry', 'Rarely. I would wait for my next statement'] },
-    { sec: 'Emotions', side: 'com',
-      text: 'Think of a time your investments fell noticeably. Which is closest to how you felt?',
-      hint: 'If it has never happened to you, choose how you think you would feel.',
-      opts: ['I lost sleep over it', 'I worried, and thought about getting out', 'I did not enjoy it, but I stayed put', 'It did not bother me much'] }
+    { sec: 'Emotions',
+      text: 'Think back to a time markets fell hard, such as early 2020 or 2022. What did you do?',
+      hint: 'If you were not invested then, choose what you think you would have done.',
+      opts: ['I sold most or all of my stocks', 'I sold some, or stopped adding money', 'I left things alone', 'I added money or rebalanced'] },
+    { sec: 'Emotions',
+      text: 'During a market decline, what would you want from your advisor?',
+      opts: ['Move me to something more stable', 'Frequent calls so I know what is happening', 'One check-in to confirm the plan still holds', 'No call needed unless something changes'] },
+    { sec: 'Emotions',
+      text: 'The news is full of warnings about a crash, and a friend tells you they moved to cash. What do you do?',
+      opts: ['Move to cash too', 'Reduce my stocks to be safe', 'Feel uneasy, but stay with my plan', 'Tune it out'] },
+    { sec: 'Emotions',
+      text: 'When you think about the stock market, which comes closest to how you feel?',
+      opts: ['Uneasy. I would avoid it if I could', 'Cautious. I know I need some of it', 'Comfortable. Ups and downs come with it', 'Confident. I see declines as part of long-term growth'] }
   ];
+  var STEPS = [OPENER].concat(QUESTIONS);
+
 
   // ───────────────────────────────────────────────────────────────
   // PORTFOLIOS — mirror the Global Core Select overviews (as of PERF_AS_OF).
@@ -564,8 +577,10 @@
   ];
 
 
-  // Each side scores 6 to 24. Brackets: 6-10, 11-15, 16-20, 21-24.
-  function tierFor(score) { return score <= 10 ? 0 : score <= 15 ? 1 : score <= 20 ? 2 : 3; }
+  // The 12 answers total 12 to 48. Brackets: 12-20, 21-29, 30-38, 39-48.
+  function tierFor(score) { return score <= 20 ? 0 : score <= 29 ? 1 : score <= 38 ? 2 : 3; }
+  // Highest match each track can reach (index into PORTFOLIOS). Aggressive is only for 'build'.
+  var MAX_TIER = { build: 3, close: 2, retired: 2 };
 
   // ───────────────────────────────────────────────────────────────
   // STATE + HELPERS
@@ -619,16 +634,16 @@
   }
 
   function renderQ(focus) {
-    var q = QUESTIONS[idx], n = QUESTIONS.length;
-    $('barPos').textContent = 'Question ' + (idx + 1) + ' of ' + n;
-    $('fill').style.width = ((idx + (answers[idx] ? 1 : 0)) / n * 100) + '%';
-    $('track').setAttribute('aria-valuenow', idx + (answers[idx] ? 1 : 0));
+    var q = STEPS[idx], n = QUESTIONS.length, done = Math.max(0, idx - 1) + (idx > 0 && answers[idx] ? 1 : 0);
+    $('barPos').textContent = q.opener ? 'Before you begin' : 'Question ' + idx + ' of ' + n;
+    $('fill').style.width = (done / n * 100) + '%';
+    $('track').setAttribute('aria-valuenow', done);
     $('qSec').textContent = q.sec;
-    $('qText').textContent = q.text;
+    $('qText').textContent = forTrack(q.text);
     $('qHint').textContent = q.hint || '';
     $('qHint').hidden = !q.hint;
     var box = $('opts'); box.innerHTML = '';
-    q.opts.forEach(function (t, i) {
+    forTrack(q.opts).forEach(function (t, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'radio');
       b.setAttribute('aria-checked', answers[idx] === i + 1 ? 'true' : 'false');
@@ -636,24 +651,26 @@
       b.addEventListener('click', function () { choose(i + 1); });
       box.appendChild(b);
     });
+    $('keysHint').textContent = 'Keyboard: 1 to ' + forTrack(q.opts).length + ' to choose, Enter for next.';
     $('backBtn').style.visibility = idx === 0 ? 'hidden' : 'visible';
     $('nextBtn').disabled = !answers[idx];
-    $('nextBtn').innerHTML = (idx === n - 1 ? 'See my match' : 'Next') + ' <span aria-hidden="true">&rarr;</span>';
+    $('nextBtn').innerHTML = (idx === STEPS.length - 1 ? 'See my match' : 'Next') + ' <span aria-hidden="true">&rarr;</span>';
     if (focus) { try { $('qText').focus({ preventScroll: true }); } catch (e) {} }
     postHeight();
   }
 
   function choose(v) {
+    if (v > forTrack(STEPS[idx].opts).length) return;
     answers[idx] = v;
     var btns = $('opts').children;
     for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-checked', i + 1 === v ? 'true' : 'false');
     $('nextBtn').disabled = false;
-    $('fill').style.width = ((idx + 1) / QUESTIONS.length * 100) + '%';
-    $('track').setAttribute('aria-valuenow', idx + 1);
+    $('fill').style.width = (idx / QUESTIONS.length * 100) + '%';
+    $('track').setAttribute('aria-valuenow', idx);
   }
   function next() {
     if (!answers[idx]) return;
-    if (idx === QUESTIONS.length - 1) return finish();
+    if (idx === STEPS.length - 1) return finish();
     idx++; renderQ(true);
   }
   function back() { if (idx > 0) { idx--; renderQ(true); } }
@@ -661,11 +678,13 @@
   // ───────────────────────────────────────────────────────────────
   // RESULT
   // ───────────────────────────────────────────────────────────────
+  function track() { return TRACKS[(answers[0] || 1) - 1]; }
+  function forTrack(x) { return (x && !Array.isArray(x) && typeof x === 'object') ? x[track()] : x; }
   function score() {
-    var cap = 0, com = 0;
-    QUESTIONS.forEach(function (q, i) { if (q.side === 'cap') cap += answers[i]; else com += answers[i]; });
-    var tc = tierFor(cap), tm = tierFor(com);
-    return { cap: cap, com: com, capTier: tc, comTier: tm, match: Math.min(tc, tm) };
+    var total = 0;
+    for (var i = 1; i < STEPS.length; i++) total += answers[i];
+    var tier = tierFor(total), max = MAX_TIER[track()];
+    return { total: total, tier: tier, match: Math.min(tier, max), capped: tier > max };
   }
 
   function steps(el, on) {
@@ -682,20 +701,16 @@
     var s = score(), p = PORTFOLIOS[s.match];
     $('rName').textContent = 'Global Core Select: ' + p.name;
     $('rTag').textContent = p.tag;
-    steps($('mCap'), s.capTier); steps($('mCom'), s.comTier);
+    steps($('mCom'), s.tier);
 
-    var capN = PORTFOLIOS[s.capTier].name, comN = PORTFOLIOS[s.comTier].name, why;
-    if (s.capTier === s.comTier) {
-      why = 'Your capacity for risk and your comfort with risk both point to ' + p.name + '. When the two agree, the match is clear.';
-    } else if (s.capTier < s.comTier) {
-      why = 'Your comfort with risk points to ' + comN + ', but your time horizon and finances point to ' + capN + '. Your match is the more conservative of the two, because a portfolio has to fit your situation before it fits your temperament.';
+    var why;
+    if (s.capped) {
+      why = 'Your comfort with risk points to ' + PORTFOLIOS[s.tier].name + '. Because you are ' + (track() === 'retired' ? 'retired' : 'within ten years of retirement') +
+            ', your match is ' + p.name + '. ' + PORTFOLIOS[s.tier].name + ' is built for money that will not be needed for ten years or more.';
     } else {
-      why = 'Your time horizon and finances could support ' + capN + ', but your comfort with risk points to ' + comN + '. Your match is the more conservative of the two, because a portfolio only works if you can stay with it through a rough year.';
+      why = 'Your answers point to ' + p.name + '. It is the portfolio that best fits how you feel about risk and how you are likely to handle a rough stretch in the market.';
     }
     $('rWhy').textContent = why;
-    var gap = Math.abs(s.capTier - s.comTier), flag = $('rFlag');
-    flag.hidden = gap < 2;
-    if (gap >= 2) flag.textContent = 'These two are far apart. That gap is worth a conversation before you invest.';
 
     var st;
     if (CONFIG.SHOW_PERFORMANCE) {
@@ -913,7 +928,7 @@
   window.addEventListener('message', function (e) { if (e.data && e.data.type === 'jwa-widget-ping') postHeight(true); });
 
   // Exposed for testing.
-  window.__ISA = { QUESTIONS: QUESTIONS, PORTFOLIOS: PORTFOLIOS, tierFor: tierFor, CONFIG: CONFIG, project: project, annualFee: annualFee };
+  window.__ISA = { QUESTIONS: QUESTIONS, OPENER: OPENER, score: score, PORTFOLIOS: PORTFOLIOS, tierFor: tierFor, CONFIG: CONFIG, project: project, annualFee: annualFee };
 })();
 </script>
 </body>
