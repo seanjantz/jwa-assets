@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Global Core Portfolios | Jantz Wealth Advisors</title>
+<title>The Global Core Select Portfolios | Jantz Wealth Advisors</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@ body.gross .gross-flag { display: inline-flex; }
 @media (max-width: 500px) { .pillars { grid-template-columns: 1fr; } }
 .roles { margin-top: 72px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
 .roles-intro h3 em { font-style: italic; color: var(--blue); }
-.roles-list { border-top: 1px solid var(--rule); }
+.roles-list { border-top: 0; }
 .env { margin-top: 40px; }
 .env-title { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--ink); margin: 8px 0 16px; line-height: 1.25; }
 .env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
@@ -214,7 +214,7 @@ body.gross .gross-flag { display: inline-flex; }
 .env-cell p { font-size: 13.5px; line-height: 1.5; color: var(--slate); margin: 0; text-wrap: pretty; }
 .env-foot { font-size: 12.5px; line-height: 1.5; color: var(--slate); margin-top: 12px; text-wrap: pretty; }
 @media (max-width: 520px) { .env-grid { grid-template-columns: 1fr; } }
-.role { padding: 18px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 40px 1fr auto; gap: 18px; align-items: center; }
+.role { padding: 14px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 40px 1fr auto; gap: 18px; align-items: center; }
 .role-swatch { width: 14px; height: 14px; border-radius: 50%; }
 .role-ticker { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; color: var(--blue); margin-bottom: 2px; }
 .role-desc { font-family: var(--serif); font-size: 18px; color: var(--ink); line-height: 1.3; }
@@ -277,6 +277,19 @@ body.gross .gross-flag { display: inline-flex; }
 .h-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 12px; vertical-align: middle; }
 .h-ticker { font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: 0.08em; display: inline-block; vertical-align: middle; width: 54px; }
 .h-weight { font-family: var(--serif); font-size: 17px; font-weight: 500; color: var(--ink); }
+.holdings tbody td { padding: 9px 0; }
+.holdings tbody tr:not(.h-group) td:first-child { padding-left: 22px; }
+.holdings tr.h-group td { padding: 16px 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); border-bottom: 1px solid var(--ink); }
+.holdings tr.h-group:first-child td { padding-top: 12px; }
+.holdings tr.h-group td:last-child { font-family: var(--serif); font-size: 16px; letter-spacing: 0; }
+.h-count { font-size: 13.5px; color: var(--slate); margin: 12px 0 0; text-wrap: pretty; }
+.donut-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 18px auto 0; max-width: 340px; font-size: 12.5px; color: var(--slate); }
+.donut-legend span { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.donut-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.donut-legend b { font-weight: 600; color: var(--ink); }
+.role-group { padding: 22px 0 8px; border-bottom: 1px solid var(--ink); font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.role-group:first-child { padding-top: 12px; }
+.roles-note { font-size: 13px; color: var(--slate); margin-top: 14px; text-wrap: pretty; }
 .periods-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); }
 .periods-head span:last-child { color: var(--blue); }
 .periods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 16px; margin: 0; padding: 18px 0; border-bottom: 1px solid var(--rule); }
@@ -494,9 +507,9 @@ body.swapping .num-swap { opacity: 0.25; }
   <div class="shell">
     <div class="hero-grid">
       <div class="reveal">
-        <div class="label">The Global Core Portfolios</div>
+        <div class="label">The Global Core Select Portfolios</div>
         <h1>Four portfolios.<br><em>One disciplined framework.</em></h1>
-        <p class="lede">Globally diversified ETF portfolios built on six asset classes and set to four risk profiles. Designed to capture growth, soften the drawdowns, and keep you invested through both.</p>
+        <p class="lede">Globally diversified ETF portfolios built from eleven low-cost funds and set to four risk profiles. Designed to capture growth, soften the drawdowns, and keep you invested through both.</p>
         <p class="hero-tag">Own a piece of the whole world.</p>
         <div class="hero-actions">
           <a href="#compare" class="btn btn-blue">Compare the portfolios</a>
@@ -511,8 +524,8 @@ body.swapping .num-swap { opacity: 0.25; }
         <div id="mix-rows"></div>
         <div class="hero-stats">
           <div class="hero-stat"><div class="num">4</div><div class="lbl">Risk profiles</div></div>
-          <div class="hero-stat"><div class="num">6</div><div class="lbl">Asset classes</div></div>
-          <div class="hero-stat"><div class="num">0.05<small>%</small></div><div class="lbl">Avg. fund expenses</div></div>
+          <div class="hero-stat"><div class="num">11</div><div class="lbl">Low-cost funds</div></div>
+          <div class="hero-stat"><div class="num">0.06<small>%</small></div><div class="lbl">Avg. fund expenses</div></div>
           <div class="hero-stat"><div class="num">14<small>+ yr</small></div><div class="lbl">Hypothetical history</div></div>
         </div>
       </div>
@@ -640,18 +653,18 @@ body.swapping .num-swap { opacity: 0.25; }
     <div class="reveal">
       <div class="label">How they are built</div>
       <h2>Strategic, not reactive. Diversified, not diluted.</h2>
-      <p class="lede">Every Global Core portfolio is built from the same six asset classes. What changes between tiers is the weighting, not the philosophy. Moving from Conservative to Balanced to Moderate Growth to Aggressive Growth is a question of how much movement you can live with, not which strategy you happen to land on.</p>
+      <p class="lede">Every Global Core Select portfolio is built from the same four groups: U.S. stocks, international stocks, Treasuries, and gold. What changes between tiers is the weighting, not the philosophy. Moving from Conservative to Balanced to Growth to Aggressive is a question of how much movement you can live with, not which strategy you happen to land on.</p>
     </div>
     <div class="pillars reveal">
-      <div class="pillar"><div class="pillar-num">01</div><h4>Low-cost ETFs</h4><p>Weighted fund expenses run between 0.04% and 0.06% a year. Every basis point saved on fees compounds for decades.</p></div>
-      <div class="pillar"><div class="pillar-num">02</div><h4>True diversification</h4><p>Across asset classes (stocks, Treasuries, gold) and geographies (U.S., developed, and emerging markets). Not just a different shade of the same risk.</p></div>
+      <div class="pillar"><div class="pillar-num">01</div><h4>Low-cost ETFs</h4><p>Weighted fund expenses run between 0.05% and 0.06% a year. Every basis point saved on fees compounds for decades.</p></div>
+      <div class="pillar"><div class="pillar-num">02</div><h4>True diversification</h4><p>Across asset classes (stocks, Treasuries, gold), company sizes (large, mid-size, and small), and geographies (U.S., developed, and emerging markets). Not just a different shade of the same risk.</p></div>
       <div class="pillar"><div class="pillar-num">03</div><h4>Built-in stability</h4><p>Treasuries, gold, and dividend quality steady the portfolio by design. The cushion is engineered in, not bolted on.</p></div>
       <div class="pillar"><div class="pillar-num">04</div><h4>Strategic, not tactical</h4><p>Allocations are set with intent and held with discipline. We do not chase momentum, predict markets, or shuffle positions on news cycles.</p></div>
       <div class="pillar"><div class="pillar-num">05</div><h4>Rebalanced annually</h4><p>Drift is the enemy of risk discipline. Annual rebalancing keeps each portfolio anchored to its stated risk profile.</p></div>
     </div>
     <div class="roles reveal">
       <div class="roles-intro">
-        <div class="label">The six roles</div>
+        <div class="label">Four groups, eleven funds</div>
         <h3>Each holding plays <em>a deliberate role.</em></h3>
         <p>The portfolios are not a collection of funds we happen to like. They are a system where every position answers a specific question about growth, income, or stability.</p>
         <div class="env">
@@ -661,7 +674,7 @@ body.swapping .num-swap { opacity: 0.25; }
           <p class="env-foot">Based on how these asset classes have tended to behave historically. Past patterns are not a guarantee, and holdings can decline together.</p>
         </div>
       </div>
-      <div class="roles-list" id="roles-list"></div>
+      <div><div class="roles-list" id="roles-list"></div><p class="roles-note">Balanced and Growth hold all eleven funds. Conservative holds eight, without the Nasdaq-100, mid-size, and small-company funds. Aggressive holds ten, without inflation-protected Treasuries.</p></div>
     </div>
   </div>
 </section>
@@ -673,13 +686,13 @@ body.swapping .num-swap { opacity: 0.25; }
       <div class="compound-narr">
         <div class="label">The compounding engine</div>
         <h3>Every dividend. Every interest payment. <em>Automatically reinvested.</em></h3>
-        <p>Dividends from SCHB, SCHD, and VXUS, along with interest from SGOV and VGIT, are not pulled out as cash. They go straight back to work, buying more shares, generating more income, compounding quietly across decades.</p>
+        <p>Dividends from the stock funds, along with interest from the Treasury funds, are not pulled out as cash. They go straight back to work, buying more shares, generating more income, compounding quietly across decades.</p>
         <p>This is not optional. It is the <strong>structural choice that turns a 2% to 3% yield into a meaningful share of long-term total return.</strong></p>
         <p>No cash sits idle, and the earliest dollars work the longest.</p>
       </div>
       <div class="compound-visual">
         <div class="cv-head">
-          <div class="cv-title">$100,000 in Global Core Balanced</div>
+          <div class="cv-title">$100,000 in Global Core Select: Growth</div>
           <div class="cv-tag">Hypothetical</div>
         </div>
         <div class="cv-sub num-swap" id="cv-sub"></div>
@@ -741,7 +754,7 @@ body.swapping .num-swap { opacity: 0.25; }
           </div>
           <div class="calc-field">
             <label for="c-rate">Expected annual return, before fees</label>
-            <div class="calc-input"><input type="number" id="c-rate" value="8.21" min="0" max="20" step="0.1" inputmode="decimal"><span>%</span></div>
+            <div class="calc-input"><input type="number" id="c-rate" value="8.92" min="0" max="20" step="0.1" inputmode="decimal"><span>%</span></div>
             <div class="calc-hint" id="c-rate-hint"></div>
           </div>
           <div class="calc-fee">
@@ -784,7 +797,7 @@ body.swapping .num-swap { opacity: 0.25; }
         <div class="calc-actions">
           <a href="#schedule" class="btn btn-blue">Discuss these numbers</a>
         </div>
-        <div class="calc-note">This is a projection, not a prediction. The range comes from 1,000 simulated paths that vary month to month around the expected return you enter, using each portfolio's historical volatility (about 6% a year for Conservative up to 12% for Aggressive Growth). The middle outcome is the 50th percentile; half of the simulated paths finished above it and half below. The low and high outcomes are the 5th and 95th percentiles, so roughly 1 run in 20 finished below the low figure and 1 in 20 above the high. The default expected return for each portfolio is its hypothetical annualized return from January 2012 through September 2026, a period that included strong U.S. stock markets; your results will be different and may be lower. Net results deduct the advisory fee from each simulated balance monthly: 1.25% on the first $1,000,000, 0.75% from $1,000,000 to $2,000,000, nothing above $2,000,000, capped at $20,000 a year. The maximum annual investment advisory fee is 1.25%. Contributions are added at the end of each month. Taxes and fund expenses are not modeled beyond what is already reflected in fund returns.</div>
+        <div class="calc-note">This is a projection, not a prediction. The range comes from 1,000 simulated paths that vary month to month around the expected return you enter, using each portfolio's historical volatility (about 6% a year for Conservative up to 12% for Aggressive). The middle outcome is the 50th percentile; half of the simulated paths finished above it and half below. The low and high outcomes are the 5th and 95th percentiles, so roughly 1 run in 20 finished below the low figure and 1 in 20 above the high. The default expected return for each portfolio is its hypothetical annualized return from January 2012 through September 2026, a period that included strong U.S. stock markets; your results will be different and may be lower. Net results deduct the advisory fee from each simulated balance monthly: 1.25% on the first $1,000,000, 0.75% from $1,000,000 to $2,000,000, nothing above $2,000,000, capped at $20,000 a year. The maximum annual investment advisory fee is 1.25%. Contributions are added at the end of each month. Taxes and fund expenses are not modeled beyond what is already reflected in fund returns.</div>
       </div>
     </div>
   </div>
@@ -797,8 +810,8 @@ body.swapping .num-swap { opacity: 0.25; }
       <div>
         <div class="label">A note on customization</div>
         <h3>Models are a starting point, <em>not a ceiling.</em></h3>
-        <p>Many people sit comfortably inside one of the four Global Core portfolios. Others have preferences that deserve respect. A long-held position in a single stock you want to keep. A tilt toward a sector you believe in. <span class="own-line">A holding you want to avoid for personal reasons.</span></p>
-        <p>The framework bends. A custom allocation is built on the same six-role foundation, with the same discipline around cost, diversification, and rebalancing, then adjusted to your wishes.</p>
+        <p>Many people sit comfortably inside one of the four Global Core Select portfolios. Others have preferences that deserve respect. A long-held position in a single stock you want to keep. A tilt toward a sector you believe in. <span class="own-line">A holding you want to avoid for personal reasons.</span></p>
+        <p>The framework bends. A custom allocation is built on the same foundation, with the same discipline around cost, diversification, and rebalancing, then adjusted to your wishes.</p>
       </div>
       <div class="custom-action">
         <div class="examples"><span>Concentrated positions</span><span>Sector tilts</span><span>Values-based screens</span><span>Legacy holdings</span></div>
@@ -854,7 +867,7 @@ body.swapping .num-swap { opacity: 0.25; }
       </tbody>
     </table>
     <div class="fee-ex"><strong>How the tiers work.</strong> Each dollar pays only the rate for its tier, like income tax brackets. On $1.5 million you pay 1.25% on the first $1,000,000 and 0.75% on the next $500,000, which is $16,250 a year or 1.08% overall. Once a household passes $2 million the fee stops growing: the most anyone pays is $20,000 a year, no matter how large the accounts become.</div>
-    <div class="fine">The maximum annual investment advisory fee is 1.25%. Fees are charged on a household basis across the advisory accounts we manage for you and your spouse, deducted from your account each quarter based on the value at quarter end. Underlying ETFs carry their own expenses (0.03% to 0.09% a year for the funds in the Global Core Portfolios), which are reflected in fund returns. Custodial and trading costs, if any, are charged by the custodian. Insurance and annuity products are separate from your advisory account and pay the agent a commission from the insurance company, not from your account. Full details are in the Jantz Wealth Advisors advisory agreement and Form ADV Part 2.</div>
+    <div class="fine">The maximum annual investment advisory fee is 1.25%. Fees are charged on a household basis across the advisory accounts we manage for you and your spouse, deducted from your account each quarter based on the value at quarter end. Underlying ETFs carry their own expenses (0.03% to 0.15% a year for the funds in the Global Core Select Portfolios), which are reflected in fund returns. Custodial and trading costs, if any, are charged by the custodian. Insurance and annuity products are separate from your advisory account and pay the agent a commission from the insurance company, not from your account. Full details are in the Jantz Wealth Advisors advisory agreement and Form ADV Part 2.</div>
     <div class="modal-actions">
       <a href="https://www.jantzwealth.com/fees" target="_blank" rel="noopener noreferrer" class="btn btn-line">Full fee page</a>
       <button type="button" class="btn btn-ink" data-close>Close</button>
@@ -868,56 +881,73 @@ body.swapping .num-swap { opacity: 0.25; }
     <div class="footer-wordmark">Jantz <span>Wealth Advisors</span></div>
     <h4>Important disclosures</h4>
     <div class="disclosures">
-      <p><strong>Hypothetical performance.</strong> The Global Core Portfolios in their current form were established in November 2026. All performance shown is hypothetical and was calculated by applying each portfolio's target weights to the historical monthly total returns of the underlying ETFs from January 1, 2012 through September 30, 2026, rebalanced to target weights each January, with all distributions reinvested. SGOV (iShares 0-3 Month Treasury Bond ETF) launched in May 2020; before July 2020 the short-term Treasury allocation uses the iShares Short Treasury Bond ETF (SHV) as a proxy. IAUM (iShares Gold Trust Micro) launched in June 2021; before August 2021 the gold allocation uses the iShares Gold Trust (IAU), which holds the same metal at a higher expense ratio, as a proxy. Hypothetical results do not reflect actual trading, were prepared with the benefit of hindsight, and may not reflect the impact that material economic and market factors might have had on decision-making if client money had actually been managed. No client has experienced these results.</p>
-      <p><strong>Advisory fees.</strong> The maximum annual investment advisory fee is 1.25%. Results labeled "net of 1.25%" are shown after deducting a 1.25% annual advisory fee, applied quarterly in arrears as 0.3125% of the portfolio value at the end of each calendar quarter. Results labeled "before fees" do not reflect the deduction of any advisory fee and will be higher than what a client would have received; a client's results would be reduced by advisory fees and any custodial or trading costs. For a complete description of advisory fees, see the Jantz Wealth Advisors fee schedule.</p>
-      <p><strong>Worst calendar year</strong> figures are calendar-year total returns. Declines within a year, measured from peak to trough, may have been larger than the calendar-year figures shown. Trailing 12-month returns, yields, and 2026 year-to-date figures are as of September 30, 2026. Yield and fund expense figures are weighted averages of the underlying fund data and are subject to change. Price data: Yahoo Finance and fund sponsors.</p>
-      <p>The Global Core Portfolios are model allocations and may not be appropriate for every investor. Individual recommendations are based on your financial situation, time horizon, tax considerations, and risk tolerance. Holdings, weights, and methodology are subject to change. All investments involve risk, including the possible loss of principal. Past performance is not indicative of future results.</p>
+      <p><strong>Hypothetical performance.</strong> The Global Core Select Portfolios were put together in December 2026. The performance shown for January 1, 2012 through September 30, 2026 is hypothetical and backtested. It was created by applying each portfolio's current target weights to the historical total returns of the funds, rebalanced to target weights each January, with all distributions reinvested. Returns reflect each fund's internal expenses. They do not reflect trading costs or taxes, which would reduce returns. The results do not represent any actual account, and no client held these portfolios over the period shown.</p>
+      <p><strong>Limits of backtested results.</strong> Backtested performance is prepared with the benefit of hindsight. It does not reflect actual trading, the effect that economic and market conditions might have had on our decisions, or the choices an investor might have made during market stress. Actual results will differ, and may be lower.</p>
+      <p><strong>Funds used before a holding began trading.</strong> Three holdings are newer than the start of the backtest, so an older fund holding the same kind of asset is used in its place for the earlier years: the iShares Short Treasury Bond ETF (SHV) for SGOV through June 2020, the iShares Gold Trust (IAU) for IAUM through July 2021, and the Invesco QQQ Trust (QQQ) for QQQM through December 2020.</p>
+      <p><strong>Advisory fees.</strong> The maximum annual investment advisory fee is 1.25%. Results labeled "net of 1.25%" are shown after deducting a 1.25% annual advisory fee, applied quarterly in arrears as 0.3125% of the portfolio value at the end of each calendar quarter. Results labeled "before fees" do not reflect the deduction of any advisory fee and will be higher than what a client would have received. Your actual fee depends on your advisory agreement and the amount we manage for you. For a complete description of advisory fees, see the Jantz Wealth Advisors fee schedule.</p>
+      <p><strong>Stocks.</strong> Stock funds can decline sharply. Mid-size and small companies and emerging markets have tended to swing more than large U.S. companies, and international funds carry currency and political risks. Several of the stock funds hold some of the same companies, so the number of funds overstates how different they are from one another.</p>
+      <p><strong>Inflation-protected Treasuries.</strong> STIP holds short-term Treasuries whose principal adjusts with consumer prices. Its price can still fall when rates rise, and its distributions vary widely.</p>
+      <p><strong>Worst calendar year</strong> figures are the lowest January-to-December returns in the period. Declines within a year were larger than the calendar-year figures shown. Trailing 12-month returns, yields, and 2026 year-to-date figures are as of September 30, 2026. Yields are trailing 12-month distribution yields, shown before advisory fees, and the portfolio yield is the weighted average of the fund yields. Yields will change and are not guaranteed. Fund expense ratios are as published by each fund's sponsor, can change, and are already reflected in the returns shown. Fund return and distribution data are from Total Real Returns, Digrin, and other public sources believed to be reliable, but accuracy is not guaranteed.</p>
+      <p>The Global Core Select Portfolios are model allocations and may not be appropriate for every investor. Whether a portfolio is right for you depends on your goals, time horizon, and full financial picture. Holdings and weights may change. This material is for education and is not a recommendation to buy or sell any security. All investing involves risk, including loss of principal. Past performance does not guarantee future results.</p>
       <p style="margin-top:20px;">Investment advisory services are offered through Jantz Wealth Advisors on behalf of SimplyRIA Advisor Network, an SEC-registered investment adviser.</p>
     </div>
   </div>
 </footer>
 
 <script>
-/* ───────── DATA (as of 9/30/2026; Jan 2012 start; SGOV spliced from July 2020, IAUM from Aug 2021; six-fund lineup locked Nov 19, 2026; net = 1.25% a year, deducted quarterly) ───────── */
+/* ───────── DATA (Global Core Select, locked Dec 17, 2026; figures as of 9/30/2026 from the Q3 2026 portfolio profiles; Jan 2012 start; SHV for SGOV through June 2020, IAU for IAUM through July 2021, QQQ for QQQM through December 2020; net = 1.25% a year, deducted quarterly) ───────── */
 const CAL_YEARS = [2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
-const FUNDS = {
-  SCHB: { name: 'U.S. Equity', long: 'Schwab U.S. Broad Market ETF', color: '#232E3D' },
-  SCHD: { name: 'U.S. Dividend Equity', long: 'Schwab U.S. Dividend Equity ETF', color: '#4A4F55' },
-  VXUS: { name: 'International Equity', long: 'Vanguard Total International Stock ETF', color: '#7D8187' },
-  SGOV: { name: 'Short-Term U.S. Treasuries', long: 'iShares 0-3 Month Treasury Bond ETF', color: '#A0A3A7' },
-  VGIT: { name: 'Intermediate-Term U.S. Treasuries', long: 'Vanguard Intermediate-Term Treasury ETF', color: '#BDBDBA' },
-  IAUM: { name: 'Gold', long: 'iShares Gold Trust Micro', color: '#D9D3C8' }
+const GROUPS = {
+  us:   { name: 'U.S. stocks', color: '#232E3D' },
+  intl: { name: 'International stocks', color: '#7D8187' },
+  tsy:  { name: 'Treasuries', color: '#B1B3B6' },
+  gold: { name: 'Gold', color: '#D9D3C8' }
 };
+const FUNDS = {
+  VOO:  { name: 'S&amp;P 500', long: 'Vanguard S&amp;P 500 ETF', group: 'us' },
+  SCHD: { name: 'U.S. dividend stocks', long: 'Schwab U.S. Dividend Equity ETF', group: 'us' },
+  QQQM: { name: 'Nasdaq-100 stocks', long: 'Invesco NASDAQ 100 ETF', group: 'us' },
+  IVOO: { name: 'S&amp;P MidCap 400', long: 'Vanguard S&amp;P Mid-Cap 400 ETF', group: 'us' },
+  VIOO: { name: 'S&amp;P SmallCap 600', long: 'Vanguard S&amp;P Small-Cap 600 ETF', group: 'us' },
+  VEA:  { name: 'Developed international stocks', long: 'Vanguard FTSE Developed Markets ETF', group: 'intl' },
+  VWO:  { name: 'Emerging market stocks', long: 'Vanguard FTSE Emerging Markets ETF', group: 'intl' },
+  SGOV: { name: 'Short-term U.S. Treasuries', long: 'iShares 0-3 Month Treasury Bond ETF', group: 'tsy' },
+  STIP: { name: 'Inflation-protected Treasuries', long: 'iShares 0-5 Year TIPS Bond ETF', group: 'tsy' },
+  VGIT: { name: 'Intermediate-term U.S. Treasuries', long: 'Vanguard Intermediate-Term Treasury ETF', group: 'tsy' },
+  IAUM: { name: 'Gold', long: 'iShares Gold Trust Micro', group: 'gold' }
+};
+Object.keys(FUNDS).forEach(t => FUNDS[t].color = GROUPS[FUNDS[t].group].color);
 const PORTS = [
   { id: 'conservative', name: 'Conservative', tier: 'Tier 1', tierWord: 'Stability first', num: '01',
-    weights: [['SGOV',35],['SCHD',20],['VGIT',20],['SCHB',10],['VXUS',10],['IAUM',5]], stocks: 40, mix: [40,55,5], exp: '0.06%', yld: '3.09%',
-    tag: 'Built for you if protecting what you have saved comes first, and you still want steady growth and income working in the background.',
-    blurbs: [['A large stability sleeve','More than half the portfolio is in U.S. Treasuries. Most of that is short-term bills, the part that holds steady when markets do not and gives us cash to rebalance with.'], ['A holding for each kind of market','Intermediate Treasuries have tended to gain in recessions, and gold moves independently of stocks and bonds, <em>so no single environment decides your year.</em>'], ['Stocks that pay you','Dividend payers are the largest stock holding. In 2022 they fell about 3% while the broad U.S. market fell about 19%.']],
-    vol: 5.62,
-    gross: { QTD:0.77, YTD:7.08, Y1:9.65, Y5:6.62, Y10:6.79, SI:6.31, cal:[6.57,9.4,3.94,-0.66,5.76,10.26,-2.3,13.68,9.23,8.75,-5.78,8.42,8.71,11.96], val:[106569,116587,121184,120381,127317,140374,137148,155905,170302,185209,174500,189184,205662,230264,246570] },
-    net:   { QTD:0.45, YTD:6.08, Y1:8.29, Y5:5.29, Y10:5.46, SI:4.99, cal:[5.24,8.04,2.65,-1.9,4.45,8.88,-3.51,12.26,7.88,7.4,-6.95,7.07,7.36,10.57], val:[105243,113704,116717,114501,119591,130216,125640,141046,152155,163415,152050,162794,174771,193243,204994] } },
+    groups: [['us',[['SCHD',17.5],['VOO',12.5]]],['intl',[['VEA',7.5],['VWO',2.5]]],['tsy',[['SGOV',25],['STIP',10],['VGIT',20]]],['gold',[['IAUM',5]]]], stocks: 40, mix: [40, 55, 5], exp: '0.05%', yld: '3.16%',
+    tag: "Built for you if protecting what you have saved comes first, and you still want steady growth and income working in the background.",
+    blurbs: [["A large stability sleeve", "More than half the portfolio is in U.S. Treasuries, mostly short-term holdings that have held steady in rough markets. Intermediate Treasuries can fall when rates rise."], ["Stocks that pay you", "Dividend payers are the largest stock holding. Historically they have fallen less than the broad market in down years, though not in every one."], ["A holding for each kind of market", "Part of the Treasuries is tied to inflation, and gold has often moved differently from stocks and bonds, <em>so the portfolio does not depend on one kind of market.</em>"]],
+    vol: 5.89,
+    gross: { QTD:0.64, YTD:6.67, Y1:9.25, Y5:6.74, Y10:6.96, SI:6.45, cal:[6.87,9.14,3.98,-0.53,5.86,10.37,-2.34,14.13,9.4,9.59,-6.48,8.92,9.09,12.61], val:[106870,116638,121280,120637,127707,140950,137652,157102,171869,188352,176146,191859,209299,235691,251393] },
+    net:   { QTD:0.32, YTD:5.67, Y1:7.89, Y5:5.42, Y10:5.62, SI:5.12, cal:[5.54,7.78,2.69,-1.76,4.54,8.99,-3.56,12.71,8.04,8.23,-7.64,7.56,7.73,11.21], val:[105540,113751,116811,114755,119965,130750,126095,142122,153548,166185,153489,165093,177854,197792,209004] } },
   { id: 'balanced', name: 'Balanced', tier: 'Tier 2', tierWord: 'Stability with growth', num: '02',
-    weights: [['SCHD',25],['SGOV',25],['SCHB',20],['VGIT',15],['VXUS',10],['IAUM',5]], stocks: 55, mix: [55,40,5], exp: '0.06%', yld: '2.78%',
-    tag: 'Built for you if you want steady growth and income, with a large stability sleeve to soften the rough years.',
-    blurbs: [['A large stability sleeve','Forty percent is in U.S. Treasuries, mostly short-term bills. That is the part that holds steady when markets do not, and it gives us cash to rebalance with.'], ['Stocks that pay you','Dividend payers are the largest stock holding. In 2022 they fell about 3% while the broad U.S. market fell about 19%.'], ['A holding for each kind of market','Intermediate Treasuries have tended to gain in recessions, and gold moves independently of stocks and bonds, <em>so no single environment decides your year.</em>']],
-    vol: 7.30,
-    gross: { QTD:1.14, YTD:9.3, Y1:12.07, Y5:8.05, Y10:8.62, SI:8.21, cal:[8.66,14.5,5.57,-0.72,7.77,13.27,-3.35,17.58,11.59,12.96,-7.52,10.53,11.09,13.08], val:[108660,124415,131340,130397,140527,159170,153843,180881,201854,228011,210859,233066,258909,292779,320007] },
-    net:   { QTD:0.82, YTD:8.28, Y1:10.68, Y5:6.7, Y10:7.27, SI:6.86, cal:[7.31,13.07,4.25,-1.95,6.43,11.86,-4.55,16.11,10.21,11.55,-8.67,9.16,9.71,11.67], val:[107308,121338,126499,124028,132000,147652,140935,163642,180344,201180,183731,200554,220021,245708,266049] } },
-  { id: 'moderate-growth', name: 'Moderate Growth', tier: 'Tier 3', tierWord: 'Growth with stability', num: '03',
-    weights: [['SCHB',35],['SCHD',20],['VXUS',15],['SGOV',15],['VGIT',10],['IAUM',5]], stocks: 70, mix: [70,25,5], exp: '0.05%', yld: '2.32%',
-    tag: 'Built for you if you want your savings to keep growing, with enough stability on hand to stay the course when markets get rough.',
-    blurbs: [['Growth leads','About 70% is in stocks, led by the broad U.S. market. Over long periods that is <em>where most of the growth comes from.</em>'], ['Two kinds of Treasuries','Short-term bills hold steady and give us cash to rebalance with. Intermediate Treasuries have tended to gain in recessions, when stocks fall.'], ['More than one source of return','U.S. stocks, international stocks and gold each respond to different conditions, so no single market decides your year.']],
-    vol: 9.43,
-    gross: { QTD:1.2, YTD:10.67, Y1:13.86, Y5:9.6, Y10:10.37, SI:9.93, cal:[11.36,18.7,6.42,-0.93,9.0,16.63,-4.83,21.37,14.02,15.92,-10.71,14.3,13.75,16.23], val:[111361,132183,140667,139364,151911,177168,168619,204654,233350,270492,241513,276039,313997,364964,403914] },
-    net:   { QTD:0.88, YTD:9.64, Y1:12.44, Y5:8.24, Y10:9.0, SI:8.56, cal:[9.98,17.22,5.09,-2.16,7.65,15.17,-6.01,19.86,12.6,14.47,-11.82,12.87,12.34,14.79], val:[109975,128914,135482,132557,142693,164347,154470,185150,208484,238662,210441,237533,266835,306287,335808] } },
-  { id: 'aggressive-growth', name: 'Aggressive Growth', tier: 'Tier 4', tierWord: 'Long-term growth', num: '04',
-    weights: [['SCHB',55],['SCHD',15],['VXUS',15],['SGOV',5],['VGIT',5],['IAUM',5]], stocks: 85, mix: [85,10,5], exp: '0.04%', yld: '1.80%',
-    tag: 'Built for you if you have ten or more years before you need this money, and you can sit through market drops along the way.',
-    blurbs: [['Stocks do the work','About 85% is in stocks, with more than half in the broad U.S. market. Over long periods that is <em>where most of the growth comes from.</em>'], ['Expect bigger swings','This portfolio rises and falls with the stock market. Its worst calendar year was 2022, and the drops within a year were larger. It suits money you will not need for ten years or more.'], ['A small stabilizing sleeve','Ten percent in Treasuries and five percent in gold will not cushion much. Their job is to give us something to rebalance with when stocks are down.']],
-    vol: 11.66,
-    gross: { QTD:1.35, YTD:12, Y1:15.45, Y5:11.24, Y10:12.34, SI:11.92, cal:[13.95,23.83,8.14,-0.91,10.63,19.67,-5.85,25.62,16.95,19.72,-14.07,18.57,17.36,18.61], val:[113947,141097,152587,151204,167283,200190,188484,236774,276913,331515,284860,337768,396394,470164,526607] },
-    net:   { QTD:1.03, YTD:10.96, Y1:14.02, Y5:9.85, Y10:10.94, SI:10.53, cal:[12.53,22.29,6.8,-2.14,9.26,18.18,-7.02,24.06,15.5,18.23,-15.14,17.1,15.9,17.13], val:[112529,137608,146962,143818,157132,185703,172669,214208,247405,292504,248212,290651,336856,394575,437813] } }
+    groups: [['us',[['VOO',17.5],['SCHD',17.5],['QQQM',5],['IVOO',2.5],['VIOO',2.5]]],['intl',[['VEA',10],['VWO',5]]],['tsy',[['SGOV',15],['STIP',7.5],['VGIT',12.5]]],['gold',[['IAUM',5]]]], stocks: 60, mix: [60, 35, 5], exp: '0.06%', yld: '2.61%',
+    tag: "Built for you if you want steady growth and income, with a large stability sleeve to soften the rough years.",
+    blurbs: [["A large stability sleeve", "More than a third is in U.S. Treasuries, mostly short-term holdings that have held steady in rough markets."], ["Stocks that pay you", "Dividend payers are a core stock holding. Historically they have fallen less than the broad market in down years, though not in every one."], ["Each piece in its own fund", "Large, mid-size and small U.S. companies, dividend payers, and developed and emerging markets are <em>each held in a separate fund.</em>"]],
+    vol: 8.43,
+    gross: { QTD:0.48, YTD:9.5, Y1:12.5, Y5:8.75, Y10:9.42, SI:8.92, cal:[10.12,15.15,5.53,-0.62,8.2,15.06,-4.1,19.13,13.26,14.06,-9.88,13.53,11.78,15.28], val:[110120,126803,133815,132986,143891,165560,158773,189146,214226,244347,220205,249999,279449,322149,352742] },
+    net:   { QTD:0.17, YTD:8.47, Y1:11.1, Y5:7.4, Y10:8.05, SI:7.57, cal:[8.75,13.72,4.22,-1.86,6.85,13.63,-5.29,17.65,11.85,12.64,-11.0,12.12,10.39,13.84], val:[108750,123670,128889,126492,135157,153579,145454,171127,191406,215599,191883,215140,237493,270362,293264] } },
+  { id: 'growth', name: 'Growth', tier: 'Tier 3', tierWord: 'Growth with stability', num: '03',
+    groups: [['us',[['VOO',20],['SCHD',15],['QQQM',7.5],['IVOO',5],['VIOO',5]]],['intl',[['VEA',12.5],['VWO',5]]],['tsy',[['SGOV',10],['STIP',5],['VGIT',10]]],['gold',[['IAUM',5]]]], stocks: 70, mix: [70, 25, 5], exp: '0.06%', yld: '2.28%',
+    tag: "Built for you if you want your savings to keep growing, with enough stability on hand to stay the course when markets get rough.",
+    blurbs: [["Growth leads", "About 70% is in stocks, three quarters of it in U.S. companies. Over long periods that is <em>where most of the growth is expected to come from.</em>"], ["Each piece in its own fund", "Large, mid-size and small U.S. companies, dividend payers, and developed and emerging markets are each held in a separate fund."], ["Stability alongside", "A quarter is in U.S. Treasuries, including a slice tied to inflation. Gold has often moved differently from stocks and bonds."]],
+    vol: 9.82,
+    gross: { QTD:0.09, YTD:10.66, Y1:13.96, Y5:9.65, Y10:10.56, SI:10.13, cal:[11.87,18.59,6.19,-0.5,9.4,17.2,-5.08,21.6,15.08,16.22,-11.92,16.24,12.97,16.81], val:[111870,132667,140879,140174,153351,179727,170597,207446,238729,277450,244378,284065,320909,374853,414857] },
+    net:   { QTD:-0.22, YTD:9.63, Y1:12.54, Y5:8.29, Y10:9.18, SI:8.76, cal:[10.48,17.11,4.87,-1.74,8.04,15.75,-6.26,20.08,13.65,14.77,-13.02,14.79,11.57,15.35], val:[110480,129383,135684,133323,144042,166729,156292,187675,213293,244796,212924,244415,272694,314553,344906] } },
+  { id: 'aggressive', name: 'Aggressive', tier: 'Tier 4', tierWord: 'Long-term growth', num: '04',
+    groups: [['us',[['VOO',30],['SCHD',15],['QQQM',10],['IVOO',5],['VIOO',5]]],['intl',[['VEA',15],['VWO',5]]],['tsy',[['SGOV',5],['VGIT',5]]],['gold',[['IAUM',5]]]], stocks: 85, mix: [85, 10, 5], exp: '0.06%', yld: '1.82%',
+    tag: "Built for you if you have ten or more years before you need this money, and you can sit through market drops along the way.",
+    blurbs: [["Stocks do the work", "About 85% is in stocks, led by large U.S. companies. Over long periods that is <em>where most of the growth is expected to come from.</em>"], ["Expect bigger swings", "This portfolio rises and falls with the stock market, and its declines can be sharp. It suits money you will not need for ten years or more."], ["A small stabilizing sleeve", "Ten percent in Treasuries and five percent in gold will not cushion much. Their job is to give us something to rebalance with when stocks are down."]],
+    vol: 11.79,
+    gross: { QTD:0.44, YTD:12.78, Y1:16.52, Y5:11.39, Y10:12.52, SI:12.09, cal:[14.17,23.52,7.71,-0.22,10.67,20.7,-6.08,25.6,17.72,19.92,-14.34,19.99,15.62,19.11], val:[114170,141023,151896,151561,167733,202454,190145,238822,281141,337144,288798,346528,400656,477221,538298] },
+    net:   { QTD:0.13, YTD:11.73, Y1:15.07, Y5:10.0, Y10:11.12, SI:10.69, cal:[12.75,21.99,6.37,-1.46,9.29,19.2,-7.25,24.04,16.26,18.43,-15.4,18.5,14.18,17.63], val:[112750,137544,146305,144169,157563,187815,174198,216075,251209,297507,251691,298254,340546,400584,447533] } }
 ];
+const gsum = fs => fs.reduce((a, f) => a + f[1], 0);
 
 /* ───────── helpers ───────── */
 let FEE = 'net';
@@ -957,28 +987,33 @@ function buildStatic() {
     </tr>`).join('');
 
   const roles = [
-    ['SCHB','Primary growth engine. Roughly 2,400 U.S. companies of every size in a single low-cost fund, so no one company or industry can decide your year.'],
-    ['SCHD','Quality and income. A 100-stock screen for dividend consistency and balance-sheet strength that has historically softened drawdowns while keeping pace in growth markets.'],
-    ['VXUS','Geographic diversification across roughly 8,800 holdings in developed and emerging markets outside the U.S. Keeps one country from deciding your year.'],
-    ['SGOV','The stability sleeve. Treasury bills maturing in three months or less provide yield while holding steady, and give us cash to rebalance into weakness instead of selling into it.'],
-    ['VGIT','The recession hedge. Treasury notes maturing in three to ten years have tended to gain when the economy weakens and stocks fall, which steadies the portfolio.'],
-    ['IAUM','The diversifier. Gold has had a low correlation with stocks and bonds, so it often moves on its own schedule when the rest of the portfolio does not.']
+    ['VOO','About 500 of the largest U.S. companies. The core of the stock allocation.'],
+    ['SCHD','Income and growth from about 100 established companies. Historically they have fallen less than the broad market in down years, though not in every one.'],
+    ['QQQM','Growth from about 100 large Nasdaq-listed companies.'],
+    ['IVOO','About 400 mid-size U.S. companies.'],
+    ['VIOO','About 600 smaller U.S. companies.'],
+    ['VEA','About 3,900 companies outside the U.S., so one country does not decide your year.'],
+    ['VWO','About 6,000 companies in developing economies.'],
+    ['SGOV','Stability, and cash on hand for rebalancing.'],
+    ['STIP','Short-term Treasuries tied to inflation. Their principal adjusts with consumer prices.'],
+    ['VGIT','Has tended to add stability in recessions.'],
+    ['IAUM','Has tended to move differently from stocks and bonds.']
   ];
   const envs = [
-    ['Economy grows','Growth',['SCHB','SCHD','VXUS'],'Stocks do the work, in the U.S. and around the world.'],
-    ['Economy shrinks','Recession',['VGIT'],'Intermediate Treasuries have tended to gain as stocks fall.'],
-    ['Prices climb','Inflation',['IAUM'],'Gold has tended to hold its value as the dollar buys less.'],
-    ['Rates rise','Rising rates',['SGOV'],'Treasury bills hold steady and reset to the higher rates.']
+    ['Economy grows','Growth',[['U.S. stocks','us'],['International','intl']],'Stocks do the work, in the U.S. and around the world.'],
+    ['Economy shrinks','Recession',[['VGIT','tsy']],'Intermediate Treasuries have tended to add stability as stocks fall.'],
+    ['Prices climb','Inflation',[['STIP','tsy'],['IAUM','gold']],'Inflation-protected Treasuries adjust with consumer prices, and gold has often held its value as the dollar buys less.'],
+    ['Rates rise','Rising rates',[['SGOV','tsy']],'Treasury bills have held steady and reset to the higher rates.']
   ];
   document.getElementById('env-grid').innerHTML = envs.map(([when, name, ts, txt]) => `
     <div class="env-cell">
       <div class="env-when">${when}</div>
       <div class="env-name">${name}</div>
-      <div class="env-chips">${ts.map(t => `<span class="env-chip"><i style="background:${FUNDS[t].color}"></i>${t}</span>`).join('')}</div>
+      <div class="env-chips">${ts.map(([t, g]) => `<span class="env-chip"><i style="background:${GROUPS[g].color}"></i>${t}</span>`).join('')}</div>
       <p>${txt}</p>
     </div>`).join('');
 
-  document.getElementById('roles-list').innerHTML = roles.map(([t, txt]) => `
+  document.getElementById('roles-list').innerHTML = roles.map(([t, txt], k) => `${k === 0 || FUNDS[roles[k - 1][0]].group !== FUNDS[t].group ? `<div class="role-group"><span>${GROUPS[FUNDS[t].group].name}</span></div>` : ''}
     <div class="role">
       <span class="role-swatch" style="background:${FUNDS[t].color}"></span>
       <div><div class="role-ticker">${t}</div><div class="role-desc">${FUNDS[t].name}</div></div>
@@ -987,11 +1022,12 @@ function buildStatic() {
 
   document.getElementById('portfolios').innerHTML = PORTS.map((p, i) => {
     const C = 2 * Math.PI * 80; let off = 0;
-    const segs = p.weights.map(([t, w]) => {
-      const len = C * w / 100;
-      const s = `<circle class="donut-seg" cx="100" cy="100" r="80" stroke="${FUNDS[t].color}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${t} ${w}%</title></circle>`;
+    const segs = p.groups.map(([g, fs]) => {
+      const w = gsum(fs), len = C * w / 100;
+      const s = `<circle class="donut-seg" cx="100" cy="100" r="80" stroke="${GROUPS[g].color}" stroke-dasharray="${len.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${GROUPS[g].name} ${w}%</title></circle>`;
       off += len; return s;
     }).join('');
+    const nFunds = p.groups.reduce((a, g) => a + g[1].length, 0);
     return `
     <section class="portfolio" id="${p.id}">
       <div class="shell">
@@ -999,7 +1035,7 @@ function buildStatic() {
           <div class="portfolio-marker">${p.num}<small>${p.tier} &middot; ${p.tierWord}</small></div>
           <div class="portfolio-title">
             <div class="label">${p.stocks}% stocks &middot; ${p.mix[1]}% Treasuries &middot; ${p.mix[2]}% gold</div>
-            <h2>Global Core ${p.name}</h2>
+            <h2>Global Core Select: ${p.name}</h2>
             <p class="tagline">${p.tag}</p>
           </div>
         </div>
@@ -1013,13 +1049,15 @@ function buildStatic() {
                 <div class="ds num-swap" data-donut-worst="${p.id}"></div>
               </div>
             </div>
+            <div class="donut-legend">${p.groups.map(([g, fs]) => `<span><i style="background:${GROUPS[g].color}"></i>${GROUPS[g].name} <b>${gsum(fs)}%</b></span>`).join('')}</div>
             <div class="blurbs">${p.blurbs.map(([h, b]) => `<div class="blurb"><h5>${h}</h5><p>${b}</p></div>`).join('')}</div>
           </div>
           <div>
             <table class="holdings">
-              <thead><tr><th>Holding</th><th>Role</th><th>Weight</th></tr></thead>
-              <tbody>${p.weights.map(([t, w]) => `<tr><td><span class="h-swatch" style="background:${FUNDS[t].color}"></span><span class="h-ticker">${t}</span></td><td>${FUNDS[t].name}</td><td class="h-weight">${w}%</td></tr>`).join('')}</tbody>
+              <thead><tr><th>Holding</th><th>What it is</th><th>Weight</th></tr></thead>
+              <tbody>${p.groups.map(([g, fs]) => `<tr class="h-group"><td colspan="2"><span class="h-swatch" style="background:${GROUPS[g].color}"></span>${GROUPS[g].name}</td><td>${gsum(fs)}%</td></tr>` + fs.map(([t, w]) => `<tr><td><span class="h-ticker">${t}</span></td><td>${FUNDS[t].name}</td><td class="h-weight">${w}%</td></tr>`).join('')).join('')}</tbody>
             </table>
+            <p class="h-count">${nFunds === 8 ? 'An' : nFunds === 11 ? 'An' : 'A'} ${nFunds}-fund portfolio of more than ${p.id === 'conservative' ? '10,000' : '11,000'} stocks worldwide, plus U.S. Treasuries and gold.</p>
             <div class="periods-head"><span>Returns</span><span>As of September 30, 2026</span></div>
             <div class="periods">
               ${[['Q3 2026','QTD'],['2026 year to date','YTD'],['1 year','Y1'],['5 years, annualized','Y5'],['10 years, annualized','Y10'],['Since 1/1/2012, annualized','SI']].map(([l, k]) => `<div class="period"><div class="pl">${l}</div><div class="pv num-swap" data-period="${p.id}" data-key="${k}"></div></div>`).join('')}
@@ -1070,7 +1108,7 @@ function renderNumbers() {
     ? `<strong>Every figure on this page is shown ${feeText()}.</strong> The maximum annual investment advisory fee is 1.25%. Your fee depends on your advisory agreement and may be lower.`
     : `<strong>Every figure on this page is now shown ${feeText()}.</strong> These are not the results a client would have received. Switch back to "Net of 1.25%" to see results after the maximum annual advisory fee.`;
 
-  const bal = PORTS.find(p => p.id === 'balanced'), bd = dataFor(bal);
+  const bal = PORTS.find(p => p.id === 'growth'), bd = dataFor(bal);
   document.getElementById('cv-sub').textContent = `January 1, 2012 through September 30, 2026, ${feeText()}, all distributions reinvested, rebalanced each January.`;
   document.getElementById('cv-end').textContent = usd(bd.val[14]);
   document.getElementById('cv-cagr').textContent = pct(bd.SI);
@@ -1187,11 +1225,11 @@ renderNumbers();
     document.querySelector('.calc-grid > div:last-child').classList.toggle('calc-empty', empty);
     if (!userRate) { $('c-rate').value = grossRate(p).toFixed(2); i.rate = grossRate(p); }
     $('c-years-out').textContent = `· ${i.years} year${i.years > 1 ? 's' : ''}`;
-    $('c-rate-hint').textContent = `Prefilled with Global Core ${p.name}'s hypothetical annualized return since 2012 (${pct(grossRate(p))} before fees). Change it to test other assumptions. The range uses ${p.name}'s historical volatility of about ${p.vol.toFixed(0)}% a year.`;
+    $('c-rate-hint').textContent = `Prefilled with Global Core Select: ${p.name}'s hypothetical annualized return since 2012 (${pct(grossRate(p))} before fees). Change it to test other assumptions. The range uses ${p.name}'s historical volatility of about ${p.vol.toFixed(0)}% a year.`;
     const s = project(i.start, i.contrib, i.years, i.rate, p.vol, fee, i.infl), end = s[s.length - 1];
-    $('calc-title').innerHTML = `Global Core ${p.name}, <em>${i.years} years out.</em>`;
+    $('calc-title').innerHTML = `Global Core Select: ${p.name}, <em>${i.years} years out.</em>`;
     $('calc-basis').textContent = (CF === 'net' ? 'Net of the fee schedule' : 'Gross, before advisory fees') + (i.infl ? " · today's dollars" : '');
-    $('calc-empty-msg').textContent = empty ? `Enter a starting balance or a monthly contribution to see a projection for Global Core ${p.name}.` : '';
+    $('calc-empty-msg').textContent = empty ? `Enter a starting balance or a monthly contribution to see a projection for Global Core Select: ${p.name}.` : '';
     $('k-end').textContent = usd(end.mid);
     $('k-end-sub').textContent = empty ? 'Enter an amount to begin' : `9 in 10 runs landed between ${usd(end.lo)} and ${usd(end.hi)}`;
     const effNow = i.start > 0 ? annualFee(i.start) / i.start * 100 : 1.25, effEnd = end.mid > 0 ? annualFee(end.mid) / end.mid * 100 : 1.25;
